@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Image Gallery</title>
+
+<style>
+body{
+    background:#f5f5f5;
+    font-family:Arial;
+    text-align:center;
+}
+
+/* Gallery grid */
+.gallery img{<!DOCTYPE html>
+
+<html>
+<head>
+<title>Animal Image Gallery</title>
+
+<style>
+body{
+    background:#f5f5f5;
+    font-family:Arial;
+    text-align:center;
+}
+
+.gallery img{
+    width:200px;
+    margin:10px;
+    cursor:pointer;
+    border-radius:8px;
+}
+
+.popup{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:black;
+    justify-content:center;
+    align-items:center;
+}
+
+.popup img{
+    max-width:70%;
+    max-height:70%;
+}
+
+button{
+    position:absolute;
+    background:white;
+    border:none;
+    padding:10px;
+    font-size:22px;
+    cursor:pointer;
+}
+
+#prev{ left:20px; }
+#next{ right:20px; }
+
+#close{
+    top:20px;
+    right:30px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>Animal Image Gallery</h2>
+
+<div class="gallery">
+
+<img src="https://picsum.photos/id/237/400/300" onclick="openImage(0)">
+<img src="https://picsum.photos/id/219/400/300" onclick="openImage(1)">
+<img src="https://picsum.photos/id/593/400/300" onclick="openImage(2)">
+<img src="https://picsum.photos/id/1025/400/300" onclick="openImage(3)">
+<img src="https://picsum.photos/id/1074/400/300" onclick="openImage(4)">
+<img src="https://picsum.photos/id/169/400/300" onclick="openImage(5)">
+<img src="https://picsum.photos/id/433/400/300" onclick="openImage(6)">
+<img src="https://picsum.photos/id/582/400/300" onclick="openImage(7)">
+<img src="https://picsum.photos/id/659/400/300" onclick="openImage(8)">
+<img src="https://picsum.photos/id/718/400/300" onclick="openImage(9)">
+<img src="https://picsum.photos/id/783/400/300" onclick="openImage(10)">
+<img src="https://picsum.photos/id/790/400/300" onclick="openImage(11)">
+<img src="https://picsum.photos/id/837/400/300" onclick="openImage(12)">
+<img src="https://picsum.photos/id/870/400/300" onclick="openImage(13)">
+<img src="https://picsum.photos/id/889/400/300" onclick="openImage(14)">
+<img src="https://picsum.photos/id/1020/400/300" onclick="openImage(15)">
+<img src="https://picsum.photos/id/1024/400/300" onclick="openImage(16)">
+<img src="https://picsum.photos/id/1027/400/300" onclick="openImage(17)">
+<img src="https://picsum.photos/id/1062/400/300" onclick="openImage(18)">
+<img src="https://picsum.photos/id/1074/400/300" onclick="openImage(19)">
+<img src="https://picsum.photos/id/1084/400/300" onclick="openImage(20)">
+<img src="https://picsum.photos/id/1080/400/300" onclick="openImage(21)">
+<img src="https://picsum.photos/id/1069/400/300" onclick="openImage(22)">
+<img src="https://picsum.photos/id/1044/400/300" onclick="openImage(23)">
+<img src="https://picsum.photos/id/1022/400/300" onclick="openImage(24)">
+<img src="https://picsum.photos/id/1003/400/300" onclick="openImage(25)">
+
+</div>
+
+<div class="popup" id="popup">
+<button id="close" onclick="closeImage()">X</button>
+<button id="prev" onclick="prevImage()">❮</button>
+
+<img id="popupImg">
+
+<button id="next" onclick="nextImage()">❯</button>
+
+</div>
+
+<script>
+
+let images = [
+"https://picsum.photos/id/237/800/500",
+"https://picsum.photos/id/219/800/500",
+"https://picsum.photos/id/593/800/500",
+"https://picsum.photos/id/1025/800/500",
+"https://picsum.photos/id/1074/800/500",
+"https://picsum.photos/id/169/800/500",
+"https://picsum.photos/id/433/800/500",
+"https://picsum.photos/id/582/800/500",
+"https://picsum.photos/id/659/800/500",
+"https://picsum.photos/id/718/800/500",
+"https://picsum.photos/id/783/800/500",
+"https://picsum.photos/id/790/800/500",
+"https://picsum.photos/id/837/800/500",
+"https://picsum.photos/id/870/800/500",
+"https://picsum.photos/id/889/800/500",
+"https://picsum.photos/id/1020/800/500",
+"https://picsum.photos/id/1024/800/500",
+"https://picsum.photos/id/1027/800/500",
+"https://picsum.photos/id/1062/800/500",
+"https://picsum.photos/id/1074/800/500",
+"https://picsum.photos/id/1084/800/500",
+"https://picsum.photos/id/1080/800/500",
+"https://picsum.photos/id/1069/800/500",
+"https://picsum.photos/id/1044/800/500",
+"https://picsum.photos/id/1022/800/500",
+"https://picsum.photos/id/1003/800/500"
+];
+
+let currentIndex = 0;
+
+function openImage(index){
+    currentIndex = index;
+    document.getElementById("popup").style.display="flex";
+    document.getElementById("popupImg").src = images[currentIndex];
+}
+
+function closeImage(){
+    document.getElementById("popup").style.display="none";
+}
+
+function nextImage(){
+    currentIndex++;
+    if(currentIndex >= images.length){
+        currentIndex = 0;
+    }
+    document.getElementById("popupImg").src = images[currentIndex];
+}
+
+function prevImage(){
+    currentIndex--;
+    if(currentIndex < 0){
+        currentIndex = images.length-1;
+    }
+    document.getElementById("popupImg").src = images[currentIndex];
+}
+
+</script>
+
+</body>
+</html>
+
+    width:200px;
+    margin:10px;
+    cursor:pointer;
+    border-radius:8px;
+}
+
+/* Popup background */
+.popup{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:black;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Popup image */
+.popup img{
+    max-width:70%;
+    max-height:70%;
+}
+
+/* Buttons */
+button{
+    position:absolute;
+    background:white;
+    border:none;
+    padding:10px;
+    font-size:20px;
+    cursor:pointer;
+}
+
+#prev{ left:20px; }
+#next{ right:20px; }
+#close{
+    top:20px;
+    right:30px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>Simple Image Gallery</h2>
+
+<div class="gallery">
+<img src="https://picsum.photos/id/1015/400/300" onclick="openImage(0)">
+<img src="https://picsum.photos/id/1016/400/300" onclick="openImage(1)">
+<img src="https://picsum.photos/id/1018/400/300" onclick="openImage(2)">
+<img src="https://picsum.photos/id/1020/400/300" onclick="openImage(3)">
+<img src="https://picsum.photos/id/1024/400/300" onclick="openImage(4)">
+<img src="https://picsum.photos/id/1027/400/300" onclick="openImage(5)">
+</div>
+
+<div class="popup" id="popup">
+<button id="close" onclick="closeImage()">X</button>
+<button id="prev" onclick="prevImage()">❮</button>
+
+<img id="popupImg">
+
+<button id="next" onclick="nextImage()">❯</button>
+
+</div>
+
+<script>
+
+let images = [
+"https://picsum.photos/id/1015/800/500",
+"https://picsum.photos/id/1016/800/500",
+"https://picsum.photos/id/1018/800/500",
+"https://picsum.photos/id/1020/800/500",
+"https://picsum.photos/id/1024/800/500",
+"https://picsum.photos/id/1027/800/500"
+];
+
+let currentIndex = 0;
+
+function openImage(index){
+    currentIndex = index;
+    document.getElementById("popup").style.display="flex";
+    document.getElementById("popupImg").src = images[currentIndex];
+}
+
+function closeImage(){
+    document.getElementById("popup").style.display="none";
+}
+
+function nextImage(){
+    currentIndex++;
+    if(currentIndex >= images.length){
+        currentIndex = 0;
+    }
+    document.getElementById("popupImg").src = images[currentIndex];
+}
+
+function prevImage(){
+    currentIndex--;
+    if(currentIndex < 0){
+        currentIndex = images.length-1;
+    }
+    document.getElementById("popupImg").src = images[currentIndex];
+}
+
+</script>
+
+</body>
+</html>
