@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Competition</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* Soft animated gradient (not too flashy) */
+    background: linear-gradient(-45deg, #2c3e50, #4ca1af, #2c3e50);
+    background-size: 300% 300%;
+    animation: bgMove 12s ease infinite;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.quiz-container {
+    width: 420px;
+    padding: 25px;
+    border-radius: 15px;
+    color: white;
+
+    /* Glass effect */
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(8px);
+
+    /* Neon glowing border */
+    border: 2px solid #00f7ff;
+    box-shadow: 0 0 10px #00f7ff,
+                0 0 20px #00f7ff,
+                0 0 40px rgba(0,247,255,0.5);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.question {
+    margin: 15px 0;
+}
+
+input {
+    margin-right: 8px;
+}
+
+/* Neon button */
+button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #00f7ff;
+    font-size: 16px;
+    cursor: pointer;
+    border: 1px solid #00f7ff;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #00f7ff;
+    color: black;
+    box-shadow: 0 0 10px #00f7ff,
+                0 0 20px #00f7ff;
+}
+
+.result {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="quiz-container">
+    <h1>Quiz Competition</h1>
+
+    <form id="quizForm">
+
+        <div class="question">
+            <p>1. Capital of India?</p>
+            <input type="radio" name="q1" value="0"> Mumbai<br>
+            <input type="radio" name="q1" value="1"> Delhi<br>
+            <input type="radio" name="q1" value="0"> Chennai<br>
+        </div>
+
+        <div class="question">
+            <p>2. HTML stands for?</p>
+            <input type="radio" name="q2" value="1"> Hyper Text Markup Language<br>
+            <input type="radio" name="q2" value="0"> High Text Machine Language<br>
+            <input type="radio" name="q2" value="0"> Hyper Tool Multi Language<br>
+        </div>
+
+        <div class="question">
+            <p>3. CSS is used for?</p>
+            <input type="radio" name="q3" value="0"> Programming<br>
+            <input type="radio" name="q3" value="1"> Styling<br>
+            <input type="radio" name="q3" value="0"> Database<br>
+        </div>
+
+        <div class="question">
+            <p>4. Which is a JavaScript framework?</p>
+            <input type="radio" name="q4" value="1"> React<br>
+            <input type="radio" name="q4" value="0"> HTML<br>
+            <input type="radio" name="q4" value="0"> CSS<br>
+        </div>
+
+        <button type="button" onclick="calculateScore()">Submit</button>
+
+    </form>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function calculateScore() {
+    let score = 0;
+
+    let answers = document.querySelectorAll('input[type="radio"]:checked');
+
+    answers.forEach((ans) => {
+        score += Number(ans.value);
+    });
+
+    document.getElementById("result").innerHTML =
+        "Your Score: " + score + " / 4";
+}
+</script>
+
+</body>
+</html>
