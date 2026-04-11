@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Restaurant Ordering</title>
+
+<style>
+/* 🌌 STAR ANIMATED BACKGROUND */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+    overflow-x: hidden;
+    background: black;
+}
+
+/* Stars layer */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url('https://www.transparenttextures.com/patterns/stardust.png');
+    animation: moveStars 60s linear infinite;
+    opacity: 0.4;
+}
+
+/* Slow movement */
+@keyframes moveStars {
+    from { transform: translateY(0); }
+    to { transform: translateY(-1000px); }
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 20px;
+    font-size: 28px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    position: relative;
+    z-index: 1;
+}
+
+/* Layout */
+.container {
+    display: flex;
+    padding: 20px;
+    gap: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* MENU */
+.menu {
+    flex: 2;
+}
+
+/* Vertical Items */
+.item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    transition: 0.3s;
+}
+
+.item:hover {
+    background: rgba(255,255,255,0.08);
+}
+
+/* Button */
+button {
+    background: transparent;
+    border: 1px solid #00ffff;
+    color: #00ffff;
+    padding: 5px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #00ffff;
+    color: black;
+    box-shadow: 0 0 10px #00ffff;
+}
+
+/* CART */
+.cart {
+    flex: 1;
+    background: rgba(255,255,255,0.08);
+    padding: 15px;
+    border-radius: 10px;
+    backdrop-filter: blur(8px);
+}
+
+.cart h2 {
+    text-align: center;
+}
+
+.cart-item {
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding: 8px 0;
+}
+
+.total {
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<header>🍽️ Cosmic Restaurant</header>
+
+<div class="container">
+
+    <!-- MENU -->
+    <div class="menu">
+
+        <div class="item">
+            <span>Pizza - ₹299</span>
+            <button onclick="addToCart('Pizza', 299)">Order</button>
+        </div>
+
+        <div class="item">
+            <span>Burger - ₹149</span>
+            <button onclick="addToCart('Burger', 149)">Order</button>
+        </div>
+
+        <div class="item">
+            <span>Pasta - ₹199</span>
+            <button onclick="addToCart('Pasta', 199)">Order</button>
+        </div>
+
+        <div class="item">
+            <span>Cold Drink - ₹99</span>
+            <button onclick="addToCart('Cold Drink', 99)">Order</button>
+        </div>
+
+        <div class="item">
+            <span>French Fries - ₹129</span>
+            <button onclick="addToCart('Fries', 129)">Order</button>
+        </div>
+
+        <div class="item">
+            <span>Sandwich - ₹159</span>
+            <button onclick="addToCart('Sandwich', 159)">Order</button>
+        </div>
+
+        <div class="item">
+            <span>Paneer Tikka - ₹249</span>
+            <button onclick="addToCart('Paneer Tikka', 249)">Order</button>
+        </div>
+
+        <div class="item">
+            <span>Biryani - ₹349</span>
+            <button onclick="addToCart('Biryani', 349)">Order</button>
+        </div>
+
+        <div class="item">
+            <span>Noodles - ₹179</span>
+            <button onclick="addToCart('Noodles', 179)">Order</button>
+        </div>
+
+        <div class="item">
+            <span>Ice Cream - ₹120</span>
+            <button onclick="addToCart('Ice Cream', 120)">Order</button>
+        </div>
+
+    </div>
+
+    <!-- CART -->
+    <div class="cart">
+        <h2>🛒 Cart</h2>
+        <div id="cartItems"></div>
+        <div class="total" id="total">Total: ₹0</div>
+    </div>
+
+</div>
+
+<script>
+let total = 0;
+
+function addToCart(name, price) {
+    let cart = document.getElementById("cartItems");
+
+    let item = document.createElement("div");
+    item.classList.add("cart-item");
+    item.innerText = name + " - ₹" + price;
+
+    cart.appendChild(item);
+
+    total += price;
+    document.getElementById("total").innerText = "Total: ₹" + total;
+}
+</script>
+
+</body>
+</html>
