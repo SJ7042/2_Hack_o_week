@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<title>My Daily Planner</title>
+
+<style>
+
+body{
+font-family: Arial;
+background: linear-gradient(to right,#89f7fe,#66a6ff);
+text-align:center;
+}
+
+h1{
+color:#333;
+}
+
+.container{
+width:65%;
+margin:auto;
+background:white;
+padding:20px;
+border-radius:10px;
+}
+
+input,select{
+padding:8px;
+margin:5px;
+}
+
+button{
+padding:8px 12px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+margin:2px;
+}
+
+.addBtn{
+background:#27ae60;
+color:white;
+}
+
+.editBtn{
+background:#f39c12;
+color:white;
+}
+
+.deleteBtn{
+background:#e74c3c;
+color:white;
+}
+
+table{
+width:100%;
+margin-top:20px;
+border-collapse:collapse;
+}
+
+th,td{
+padding:10px;
+border-bottom:1px solid #ddd;
+}
+
+th{
+background:#4CAF50;
+color:white;
+}
+
+</style>
+
+<script>
+
+const API_URL = "https://script.google.com/macros/s/AKfycbxwC0FbrdEW7r4O_-gIxXNnfNUmOn-MI7h9BW7wgegpLCF66OzrH3Ii6tcmQPbeNRoS/exec";
+
+
+function addTask(){
+
+var month=document.getElementById("month").value;
+var time=document.getElementById("time").value;
+var task=document.getElementById("task").value;
+
+if(month=="" || time=="" || task==""){
+alert("Please fill all fields");
+return;
+}
+
+fetch(API_URL,{
+method:"POST",
+body:JSON.stringify({
+action:"add",
+month:month,
+time:time,
+task:task
+})
+})
+.then(res=>res.json())
+.then(data=>{
+loadTasks();
+document.getElementById("time").value="";
+document.getElementById("task").value="";
+});
+
+}
+
+
+
+function loadTasks(){
+
+fetch(API_URL)
+.then(res=>res.json())
+.then(data=>{
+
+var table=document.getElementById("taskTable");
+
+table.innerHTML=`
+<tr>
+<th>Month</th>
+<th>Time</th>
+<th>Activity</th>
+<th>Actions</th>
+</tr>
+`;
+
+data.forEach(function(t,i){
+
+var row=table.insertRow();
+
+row.insertCell(0).innerHTML=t.month;
+row.insertCell(1).innerHTML=t.time;
+row.insertCell(2).innerHTML=t.task;
+
+row.insertCell(3).innerHTML=
+`<button class="editBtn" onclick="editTask(${i},'${t.month}','${t.time}','${t.task}')">Edit</button>
+<button class="deleteBtn" onclick="deleteTask(${i})">Delete</button>`;
+
+});
+
+});
+
+}
+
+
+
+function editTask(index,month,time,task){
+
+var newMonth=prompt("Edit Month",month);
+var newTime=prompt("Edit Time",time);
+var newTask=prompt("Edit Activity",task);
+
+if(newMonth && newTime && newTask){
+
+fetch(API_URL,{
+method:"POST",
+body:JSON.stringify({
+action:"edit",
+row:index,
+month:newMonth,
+time:newTime,
+task:newTask
+})
+})
+.then(res=>res.json())
+.then(data=>{
+loadTasks();
+});
+
+}
+
+}
+
+
+
+function deleteTask(index){
+
+if(confirm("Delete this task?")){
+
+fetch(API_URL,{
+method:"POST",
+body:JSON.stringify({
+action:"delete",
+row:index
+})
+})
+.then(res=>res.json())
+.then(data=>{
+loadTasks();
+});
+
+}
+
+}
+
+window.onload=loadTasks;
+
+</script>
+
+</head>
+
+<body>
+
+<h1>ð My To-Do Planner</h1>
+
+<div class="container">
+
+<h3>Add New Task</h3>
+
+<select id="month">
+
+<option value="">Select Month</option>
+<option>January</option>
+<option>February</option>
+<option>March</option>
+<option>April</option>
+<option>May</option>
+<option>June</option>
+<option>July</option>
+<option>August</option>
+<option>September</option>
+<option>October</option>
+<option>November</option>
+<option>December</option>
+
+</select>
+
+<input type="text" id="time" placeholder="Enter Time">
+<input type="text" id="task" placeholder="Enter Activity">
+
+<button class="addBtn" onclick="addTask()">Add Task</button>
+
+<table id="taskTable">
+
+<tr>
+<th>Month</th>
+<th>Time</th>
+<th>Activity</th>
+<th>Actions</th>
+</tr>
+
+</table>
+
+</div>
+
+</body>
+</html>
