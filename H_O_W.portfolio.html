@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+   	 background: #0f172a;
+    	 color: white;
+	}	
+
+        header {
+            background: #020617;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            color: #38bdf8;
+        }
+
+        nav a {
+            color: white;
+            margin-left: 20px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        section {
+            padding: 60px 10%;
+        }
+
+        /* HERO */
+        .hero {
+    	display: flex;
+   	 justify-content: space-between;
+   	 align-items: center;
+	}
+
+	.hero-img img {
+    	width: 220px;
+    	height: auto; /* allow natural height */
+   	 border-radius: 10px;
+   	 border: 3px solid #38bdf8;
+	}
+        .hero-text h2 {
+            font-size: 40px;
+        }
+
+       .hero-text span {
+    color: #38bdf8;
+    text-shadow: 0 0 15px #38bdf8;
+}
+
+        .hero-text p {
+            margin: 15px 0;
+        }
+
+        .btn {
+    background: #38bdf8;
+    padding: 10px 20px;
+    color: black;
+    border-radius: 5px;
+    text-decoration: none;
+    display: inline-block;   
+    margin-bottom: 20px;    
+}
+        /* ABOUT */
+        /* ABOUT */
+/* ABOUT */
+.about {
+    text-align: center;
+}
+
+.about h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.about p {
+    font-size: 20px;
+    line-height: 1.7;
+    max-width: 700px;
+    margin: auto;
+}
+
+
+        /* SKILLS */
+        .skill {
+            margin: 15px 0;
+        }
+	.percent {
+    display: block;
+    text-align: right;
+    font-size: 14px;
+    margin-top: 5px;
+    color: #38bdf8;
+}
+.skill-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.skill-header span {
+    color: #38bdf8;
+    font-size: 14px;
+}
+        .bar {
+            background: #1e293b;
+            height: 8px;
+            border-radius: 5px;
+        }
+
+        .fill {
+    height: 8px;
+    background: #38bdf8;
+    border-radius: 5px;
+    position: relative;
+}
+
+.fill::after {
+    content: attr(data-percent);
+    position: absolute;
+    right: 5px;
+    top: -22px;
+    font-size: 12px;
+    color: #38bdf8;
+}
+
+        /* PROJECTS */
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 10px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+        .card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 20px #38bdf8;
+}
+   }
+
+        /* CONTACT */
+        .contact p {
+   	 margin: 8px 0;
+    	font-size: 16px;
+	}
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #020617;
+        }
+	.social {
+    margin-top: 10px;
+}
+
+	.social a {
+    display: inline-block;
+    margin-right: 15px;
+    color: #38bdf8;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.social a:hover {
+    color: white;
+    text-shadow: 0 0 10px #38bdf8;
+}
+
+/* 📱 MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        margin-top: 10px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-img img {
+        margin-top: 20px;
+        width: 180px;
+    }
+
+    .hero-text h2 {
+        font-size: 28px;
+    }
+
+    .about p {
+        font-size: 16px;
+        padding: 0 10px;
+    }
+
+    section {
+        padding: 40px 5%;
+    }
+
+    .skill-header {
+        font-size: 14px;
+    }
+
+    .projects {
+        grid-template-columns: 1fr;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>My Portfolio</h1>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-text">
+        <h2>Hello, I'm <span id="typing"></span></h2>
+        <p>Computer Science Student | Future Software Developer</p>
+
+        <a href="cv.pdf" download class="btn">Download CV</a>
+
+        <!-- SOCIAL LINKS -->
+        <div class="social">
+            <a href="https://github.com/SJ7042" target="_blank">GitHub</a>
+	    <a href="https://www.linkedin.com/in/harshini-s-j-6b70a3309/" target="_blank">	    LinkedIn</a>
+	    <a href="mailto:harshini.sj.batch2025@sitnagpur.siu.edu.in">Email</a>
+        </div>
+    </div>
+
+    <!-- YOUR PHOTO -->
+    <div class="hero-img">
+        <img src="profile.jpeg" alt="My Photo">
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+    <h2>About Me</h2>
+    <p>
+        I am a passionate Computer Science student who loves coding, problem-solving, 
+        and building creative projects. I aim to become a successful software engineer.
+    </p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+    <h2>My Skills</h2>
+
+   <div class="skill">
+    <div class="skill-header">
+        <p>HTML</p>
+        <span>95%</span>
+    </div>
+    <div class="bar">
+        <div class="fill" style="width:95%"></div>
+    </div>
+</div>
+
+<div class="skill">
+    <div class="skill-header">
+        <p>CSS</p>
+        <span>65%</span>
+    </div>
+    <div class="bar">
+        <div class="fill" style="width:65%"></div>
+    </div>
+</div>
+
+<div class="skill">
+    <div class="skill-header">
+        <p>Programming in C</p>
+        <span>90%</span>
+    </div>
+    <div class="bar">
+        <div class="fill" style="width:90%"></div>
+    </div>
+</div>
+
+<div class="skill">
+    <div class="skill-header">
+        <p>Python</p>
+        <span>83%</span>
+    </div>
+    <div class="bar">
+        <div class="fill" style="width:83%"></div>
+    </div>
+</div>
+
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <h2>Projects</h2>
+
+    <div class="projects">
+        <div class="card">
+    <h3>DELD Project</h3>
+    <p>
+        Designed and implemented digital logic circuits using logic gates, 
+        flip-flops, and combinational circuits as part of Digital Electronics Lab.
+    </p>
+</div>
+
+<div class="card">
+    <h3>Hackathon Participation</h3>
+    <p>
+        Participated in a college-level hackathon, collaborated in a team to 
+        develop innovative solutions under time constraints.
+    </p>
+</div>
+
+<div class="card">
+    <h3>Mini Web Project</h3>
+    <p>
+        Developed a basic website using HTML and CSS showcasing responsive design 
+        and clean user interface.
+    </p>
+</div>
+
+        <div class="card">
+            <h3>Calculator</h3>
+            <p>A simple calculator using basic programming.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+    <h2>Contact Me</h2>
+
+    <p>Email: harshini.sj.batch2025@sitnagpur.siu.edu.in</p>
+
+    <p>Location: Nagpur, India</p>
+    
+
+    <p>Phone: +91 7010372719</p>
+</section>
+<footer>
+    <p>© 2026 My Portfolio | All Rights Reserved</p>
+</footer>
+
+<script>
+let text = "HARSHINI S J";
+let i = 0;
+
+function type() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(type, 100);
+    }
+}
+
+type();
+</script>
+
+</body>
+</html>
